@@ -3682,6 +3682,12 @@ Sleep::for(1)->second();
 $start->diffForHumans(); // 1 second ago
 ```
 
+If you would like to ensure that your tests never actually pause execution, you may call the `preventStraySleeping` method. After calling this method, any sleep that has not been faked will throw an exception:
+
+```php
+Sleep::preventStraySleeping();
+```
+
 Laravel uses the `Sleep` class internally whenever it is pausing execution. For example, the [retry](#method-retry) helper uses the `Sleep` class when sleeping, allowing for improved testability when using that helper.
 
 <a name="timebox"></a>
